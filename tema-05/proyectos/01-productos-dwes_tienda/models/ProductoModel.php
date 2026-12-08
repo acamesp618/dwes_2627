@@ -11,7 +11,7 @@ class ProductoModel
      */
     public function __construct(mysqli $conexion)
     {
-        $this->conexion = $conexion;
+        $this->conexion =$conexion;
     }
 
     /**
@@ -41,8 +41,7 @@ class ProductoModel
 
             throw new Exception(
                 'Error al obtener los productos: ' . $e->getMessage(),
-                (int) $e->getCode(),
-                $e
+                (int) $e->getCode(),$e
             );
         }
     }
@@ -50,33 +49,28 @@ class ProductoModel
     /**
      * Obtiene todos los productos.
      */
-    public function obtenerCategorias(): mysqli_result
+    public function obtenerCategorias(): array
     {
         try {
 
             $sql = "SELECT id, nombre as categoria FROM categorias ORDER BY nombre ASC";
 
-            // Ejecuto Prepare
-            // Devuelve un objeto de la clase mysqli_stmt
-            $stmt = $this->conexion->prepare($sql);
+            // Ejecuto script sql
+            // No es necesario preparar la consulta ya que no hay parámetros de entrada
 
-            // Ejecuto el  comando sql
-            $stmt->execute();
+            // Devuelve un objeto de la clase mysqli_result
+            $resultado = $this->conexion->query($sql);
 
-            // Array asociativo con las categorias
-            // Obtengo objeto de la clase mysqli_result
-            $temas = $stmt->fetchAll(MYSQLI_ASSOC);
-
-            // devuelvo el array asociativo
-            return $temas;
+            // Devuelve un array asociativo con las categorias
+            return $resultado->fetch_all(MYSQLI_ASSOC);
+            
         } catch (mysqli_sql_exception $e) {
 
             throw new Exception(
                 'Error al obtener las categorias: ' . $e->getMessage(),
-                (int) $e->getCode(),
-                $e
+                (int) $e->getCode(),$e
             );
-        } 
+        }
     }
 
     /*
@@ -93,7 +87,7 @@ class ProductoModel
             INSERT INTO productos (
                 id,
                 nombre,
-                descripcon,
+                descripcion,
                 precio,
                 stock,
                 categoria_id
@@ -107,10 +101,8 @@ class ProductoModel
         $stmt->bind_param(
             'ssdii',
             $producto->nombre,
-            $producto->descripcion,
-            $producto->precio,
-            $producto->stock,
-            $producto->categoria_id    
+            $producto->descripcion,$producto->precio,
+            $producto->stock,$producto->categoria_id    
         );
 
         return $stmt->execute();
@@ -119,8 +111,7 @@ class ProductoModel
 
             throw new Exception(
                 'Error al añadir nuevo producto: ' . $e->getMessage(),
-                (int) $e->getCode(),
-                $e
+                (int) $e->getCode(),$e
             );
         } 
 
@@ -155,27 +146,26 @@ class ProductoModel
 
         $stmt->execute();
 
-        return $stmt->fetch();
+        return $stmt->get_result()->fetch_object('Producto');
 
         } catch (mysqli_sql_exception $e) {
 
             throw new Exception(
-                'Error al añadir nuevo producto: ' . $e->getMessage(),
-                (int) $e->getCode(),
-                $e
+                'Error al leer el producto: ' . $e->getMessage(),
+                (int) $e->getCode(),$e
             );
         } 
 
     }
 
     /*
-        Método: updateProducto($producto, $id)
+        Método: updateProducto($producto,$id)
         Descripción: actualiza los detalles de un producto
         Parámetros:
             - $producto (objeto de la clase Producto)
             - $id - id del producto
     */
-    public function updateProducto(Producto $producto, int $id){
+    public function updateProducto(Producto $producto, int$id){
         try {
 
         $prepare_sql = '
@@ -193,12 +183,9 @@ class ProductoModel
 
         // Vincular parámetros con el objeto $producto
         $stmt->bind_param('ssdiii',
-            $producto->nombre,
-            $producto->descripcion,
-            $producto->precio,
-            $producto->stock,
-            $producto->categoria_id,
-            $id
+            $producto->nombre,$producto->descripcion,
+            $producto->precio,$producto->stock,
+            $producto->categoria_id,$id
         );
 
         return $stmt->execute();
@@ -206,10 +193,125 @@ class ProductoModel
         } catch (mysqli_sql_exception $e) {
 
             throw new Exception(
-                'Error al añadir nuevo producto: ' . $e->getMessage(),
-                (int) $e->getCode(),
-                $e
+                'Error al actualizar el producto: ' . $e->getMessage(),
+                (int) $e->getCode(),$e
             );
         } 
+    }
+
+    /*
+        Método: deleteProducto($id)
+        Descripción: Elimina un producto de la tabla productos
+        Parámetros:
+            - $id - id del producto
+    */
+    public function deleteProducto(int $id): bool
+    {
+        try {
+
+            $prepare_sql = 'DELETE FROM productos WHERE id = ? LIMIT 1';
+
+            $stmt = $this->conexion->prepare($prepare_sql);
+
+            $stmt->bind_param('i',$id);
+
+            return $stmt->execute();
+
+        } catch (mysqli_sql_exception $e) {
+
+            throw new Exception(
+                'Error al eliminar el producto: ' . $e->getMessage(),
+                (int) $e->getCode(),$e
+            );
+        }
+    }
+
+    /*
+        Método: orderProductos($criterio)
+        Descripción: Ordena los productos de forma ascendente según el número de columna
+        Parámetros:
+            - $criterio - número de columna (1 a 6)
+    */
+    public function orderProductos(int $criterio): mysqli_result
+    {
+        try {
+
+            if ($criterio < 1 || $criterio > 6) {$criterio = 1;
+            }
+
+            $sql = "
+                SELECT
+                    productos.id,
+                    productos.nombre,
+                    productos.descripcion,
+                    categorias.nombre AS categoria,
+                    productos.stock,
+                    productos.precio
+                FROM productos
+                INNER JOIN categorias
+                    ON productos.categoria_id = categorias.id
+                ORDER BY $criterio ASC
+            ";
+
+            return $this->conexion->query($sql);
+
+        } catch (mysqli_sql_exception $e) {
+
+            throw new Exception(
+                'Error al ordenar los productos: ' . $e->getMessage(),
+                (int) $e->getCode(),$e
+            );
+        }
+    }
+
+    /*
+        Método: filterProductos($expresion)
+        Descripción: Filtra productos que contengan la expresión en alguno de sus campos
+        Parámetros:
+            - $expresion - cadena de búsqueda
+    */
+    public function filterProductos(string $expresion): mysqli_result
+    {
+        try {
+
+            $sql = "
+                SELECT
+                    productos.id,
+                    productos.nombre,
+                    productos.descripcion,
+                    categorias.nombre AS categoria,
+                    productos.stock,
+                    productos.precio
+                FROM productos
+                INNER JOIN categorias
+                    ON productos.categoria_id = categorias.id
+                WHERE CONCAT_WS(
+                    ' ',
+                    productos.id,
+                    productos.nombre,
+                    productos.descripcion,
+                    categorias.nombre,
+                    productos.stock,
+                    productos.precio
+                ) LIKE ?
+                ORDER BY productos.id ASC
+            ";
+
+            $stmt = $this->conexion->prepare($sql);
+
+            $expresion = '\%' .$expresion . '%';
+            $stmt->bind_param('s',$expresion);
+
+            $stmt->execute();
+
+            return $stmt->get_result();
+
+        } catch (mysqli_sql_exception $e) {
+
+            throw new Exception(
+                'Error al filtrar los productos: ' . $e->getMessage(),
+                (int) $e->getCode(),$e
+            );
+        }
     }
 }

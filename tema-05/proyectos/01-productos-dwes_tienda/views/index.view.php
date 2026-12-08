@@ -50,12 +50,12 @@
                                 <td>
                                     <!-- grupo botones -->
                                     <div class="btn-group" role="group" aria-label="Acciones Producto">
-                                    <!-- editar -->
-                                    <a href="edit.php?id=<?= $producto->id ?>" class="btn-outline theme-primary" title="Editar"><i class="bi bi-pencil-square"></i></a>
-                                    <!-- eliminar -->
-                                    <a href="delete.php?id=<?= $producto->id ?>" class="btn-outline theme-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
-                                    <!-- ver -->
-                                    <a href="show.php?id=<?= $producto->id ?>" class="btn-outline theme-warning" title="Mostrar"><i class="bi bi-eye"></i></a>
+                                        <!-- editar -->
+                                        <a href="edit.php?id=<?= $producto->id ?>" class="btn-outline theme-primary" title="Editar"><i class="bi bi-pencil-square"></i></a>
+                                        <!-- eliminar -->
+                                        <a href="delete.php?id=<?= $producto->id ?>" class="btn-outline theme-danger" title="Eliminar" onclick="return confirm('¿Confirmar eliminación del producto?')"><i class="bi bi-trash"></i></a>
+                                        <!-- ver -->
+                                        <a href="show.php?id=<?= $producto->id ?>" class="btn-outline theme-warning" title="Mostrar"><i class="bi bi-eye"></i></a>
                                     </div>
                                 </td>
                             </tr>

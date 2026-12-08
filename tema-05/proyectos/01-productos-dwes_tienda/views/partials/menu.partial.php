@@ -18,7 +18,24 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="new.php">Nuevo</a>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Ordenar
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="order.php?criterio=1">Id</a></li>
+                            <li><a class="dropdown-item" href="order.php?criterio=2">Nombre</a></li>
+                            <li><a class="dropdown-item" href="order.php?criterio=3">Descripción</a></li>
+                            <li><a class="dropdown-item" href="order.php?criterio=4">Categoría</a></li>
+                            <li><a class="dropdown-item" href="order.php?criterio=5">Stock</a></li>
+                            <li><a class="dropdown-item" href="order.php?criterio=6">Precio</a></li>
+                        </ul>
+                    </li>
                 </ul>
+                <form class="d-flex" role="search" action="filter.php" method="get">
+                    <input class="form-control me-2" type="search" name="expresion" placeholder="Buscar" aria-label="Buscar">
+                    <button class="btn-outline theme-primary" type="submit">Buscar</button>
+                </form>
             </div>
         </dialog>
     </div>

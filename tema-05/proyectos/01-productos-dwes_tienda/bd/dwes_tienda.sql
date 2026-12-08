@@ -1,4 +1,4 @@
--- Active: 1789981282012@@127.0.0.1@3306@dwes_tienda
+-- Active: 1778599955546@@localhost@3306@dametumano
 DROP DATABASE IF EXISTS dwes_tienda;
 CREATE DATABASE IF NOT EXISTS dwes_tienda
     CHARACTER SET utf8mb4
@@ -8,13 +8,13 @@ USE dwes_tienda;
 
 DROP TABLE IF EXISTS categorias;
 CREATE TABLE IF NOT EXISTS categorias (
-    id     INT UNSIGNED  AUTO_INCREMENT PRIMARY KEY,
+    id     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50)  NOT NULL UNIQUE
 ) ENGINE=InnoDB;
 
 DROP TABLE IF EXISTS productos;
 CREATE TABLE IF NOT EXISTS productos (
-    id           INT UNSIGNED   AUTO_INCREMENT PRIMARY KEY,
+    id           INT UNSIGNED  AUTO_INCREMENT PRIMARY KEY,
     nombre       VARCHAR(100)  NOT NULL,
     descripcion  TEXT          NULL,
     precio       DECIMAL(8,2)  NOT NULL CHECK (precio >= 0),
@@ -23,13 +23,14 @@ CREATE TABLE IF NOT EXISTS productos (
     
     create_up    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     update_up    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_productos_categoria (categoria_id),
     FOREIGN KEY (categoria_id) REFERENCES categorias (id)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 DROP TABLE IF EXISTS usuarios;
 CREATE TABLE IF NOT EXISTS usuarios (
-    id    INT UNSIGNED   AUTO_INCREMENT PRIMARY KEY,
+    id    INT UNSIGNED  AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(120)  NOT NULL UNIQUE,
     clave VARCHAR(255)  NOT NULL,
     saldo DECIMAL(10,2) NOT NULL DEFAULT 0 CHECK (saldo >= 0),
@@ -41,7 +42,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
 
 DROP TABLE IF EXISTS pedidos;
 CREATE TABLE IF NOT EXISTS pedidos (
-    id         INT UNSIGNED   AUTO_INCREMENT PRIMARY KEY,
+    id         INT UNSIGNED  AUTO_INCREMENT PRIMARY KEY,
     usuario_id INT UNSIGNED  NOT NULL,
     total      DECIMAL(10,2) NOT NULL CHECK (total >= 0),
     fecha      TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
