@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>documentacion_proyecto_51.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="proyecto-51--crud-tabla-productos-dwes_tienda-con-mysqli">Proyecto 5.1 — CRUD Tabla Productos (<code>dwes_tienda</code>) con <code>mysqli</code></h1>
+<h2 id="1-descripción-general">1. Descripción General</h2>
+<p>Aplicación web desarrollada en PHP 8 bajo arquitectura <strong>MVC Light</strong> y Programación Orientada a Objetos utilizando la extensión <strong><code>mysqli</code></strong> para gestionar el CRUD de la tabla <code>productos</code> de la base de datos <code>dwes_tienda</code>.</p>
+<h3 id="estructura-actual-del-proyecto">Estructura actual del proyecto</h3>
+<pre class="hljs"><code><div>01-productos-dwes_tienda/
+├── bd/
+│   ├── dwes_tienda.sql
+│   └── user_dwes_tienda.sql
+├── class/
+│   ├── Conexion.php
+│   └── Producto.php
+├── config/
+│   └── configDB.php
+├── doc/
+│   └── documentacion_proyecto_51.md
+├── models/
+│   └── ProductoModel.php
+├── views/
+│   ├── layouts/
+│   │   ├── head.layout.php
+│   │   └── js_bootstrap.php
+│   ├── partials/
+│   │   ├── error.partial.php
+│   │   ├── footer.partial.php
+│   │   ├── header.partial.php
+│   │   ├── menu.partial.php
+│   │   └── notify.partial.php
+│   ├── edit.view.php
+│   ├── error.view.php
+│   ├── index.view.php
+│   └── new.view.php
+├── create.php
+├── edit.php
+├── index.php
+├── new.php
+└── update.php
+</div></code></pre>
+<h3 id="base-de-datos-y-clases-base">Base de datos y clases base</h3>
+<ul>
+<li><strong><code>config/configDB.php</code></strong>: Define las constantes <code>DB_HOST</code>, <code>DB_NAME</code> (<code>dwes_tienda</code>), <code>DB_USER</code> (<code>user_dwes_tienda</code>) y <code>DB_PASS</code>.</li>
+<li><strong><code>class/Conexion.php</code></strong>: Establece la conexión con MySQL mediante <code>mysqli</code>, activa el reporte estricto de excepciones (<code>MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT</code>) y fija el charset <code>utf8mb4</code>.</li>
+<li><strong><code>class/Producto.php</code></strong>: Entidad sin encapsulamiento que representa un producto (<code>id</code>, <code>nombre</code>, <code>descripcion</code>, <code>precio</code>, <code>stock</code>, <code>categoria_id</code>). Su constructor emplea el operador <code>??</code> para ser compatible con <code>fetch_object('Producto')</code>.</li>
+<li><strong><code>views/error.view.php</code></strong>: Vista a la que desvían los controladores en el bloque <code>catch (Exception $e)</code> mostrando los detalles de la excepción en una tabla.</li>
+</ul>
+<hr>
+<h2 id="2-funcionalidades-implementadas">2. Funcionalidades Implementadas</h2>
+<h3 id="21-listar-productos">2.1. Listar Productos</h3>
+<p>Muestra en una tabla HTML todos los productos junto con el nombre de su categoría y el total de registros.</p>
+<ul>
+<li><strong>Modelo (<code>ProductoModel::obtenerProductos()</code>)</strong>:
+Ejecuta una consulta <code>SELECT</code> con <code>INNER JOIN</code> sobre <code>categorias</code> y devuelve un objeto <code>mysqli_result</code>.<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">obtenerProductos</span>(<span class="hljs-params"></span>): <span class="hljs-title">mysqli_result</span>
+</span>{
+    <span class="hljs-variable">$sql</span> = <span class="hljs-string">&#x27;
+        SELECT
+            productos.id,
+            productos.nombre,
+            productos.descripcion,
+            categorias.nombre AS categoria,
+            productos.stock,
+            productos.precio
+        FROM productos
+        INNER JOIN categorias
+            ON productos.categoria_id = categorias.id
+        ORDER BY productos.id
+    &#x27;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">$this</span>-&gt;conexion-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-variable">$sql</span>);
+}
+</div></code></pre>
+</li>
+<li><strong>Controlador (<code>index.php</code>)</strong>:
+Abre la conexión, instancia <code>ProductoModel</code>, obtiene los productos en <code>$productos</code> y carga <code>views/index.view.php</code> dentro de un bloque <code>try-catch-finally</code>.</li>
+<li><strong>Vista (<code>views/index.view.php</code>)</strong>:
+Recorre <code>$productos</code> fila a fila mediante <code>while ($producto = $productos-&gt;fetch_object())</code> y muestra el total con <code>$productos-&gt;num_rows</code>.</li>
+</ul>
+<hr>
+<h3 id="22-añadir-nuevo-producto">2.2. Añadir Nuevo Producto</h3>
+<p>Permite dar de alta un producto mediante un formulario con desplegable dinámico de categorías.</p>
+<ul>
+<li><strong>Modelo (<code>ProductoModel</code>)</strong>:
+<ul>
+<li><code>obtenerCategorias(): array</code>: Devuelve todas las categorías como array asociativo (<code>fetch_all(MYSQLI_ASSOC)</code>).</li>
+<li><code>createProducto(Producto $producto): bool</code>: Inserta el producto mediante sentencia preparada (<code>prepare</code> + <code>bind_param</code>).</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-variable">$prepare_sql</span> = <span class="hljs-string">&#x27;
+    INSERT INTO productos (id, nombre, descripcion, precio, stock, categoria_id)
+    VALUES (null, ?, ?, ?, ?, ?)
+&#x27;</span>;
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable language_">$this</span>-&gt;conexion-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-variable">$prepare_sql</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bind_param</span>(
+    <span class="hljs-string">&#x27;ssdii&#x27;</span>,
+    <span class="hljs-variable">$producto</span>-&gt;nombre,
+    <span class="hljs-variable">$producto</span>-&gt;descripcion,
+    <span class="hljs-variable">$producto</span>-&gt;precio,
+    <span class="hljs-variable">$producto</span>-&gt;stock,
+    <span class="hljs-variable">$producto</span>-&gt;categoria_id
+);
+<span class="hljs-keyword">return</span> <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+</div></code></pre>
+</li>
+<li><strong>Controladores</strong>:
+<ol>
+<li><strong><code>new.php</code></strong>: Obtiene las categorías con <code>obtenerCategorias()</code>, instancia un <code>Producto</code> vacío y carga <code>views/new.view.php</code>.</li>
+<li><strong><code>create.php</code></strong>: Recoge los datos enviados por <code>POST</code>, instancia el objeto <code>Producto</code>, ejecuta <code>createProducto($producto)</code>, define el mensaje <code>$notify</code> o <code>$error</code> y recarga el listado en <code>views/index.view.php</code>.</li>
+</ol>
+</li>
+<li><strong>Vista (<code>views/new.view.php</code>)</strong>:
+Formulario <code>POST</code> con acción <code>create.php</code> y selector dinámico de categorías generado a partir de <code>$categorias</code>.</li>
+</ul>
+<hr>
+<h3 id="23-editar-producto">2.3. Editar Producto</h3>
+<p>Permite modificar los datos de un producto existente seleccionándolo desde la columna de acciones de la tabla.</p>
+<ul>
+<li><strong>Modelo (<code>ProductoModel</code>)</strong>:
+<ul>
+<li><code>readProducto(int $id): ?Producto</code>: Obtiene los datos del producto por su <code>id</code> y devuelve una instancia de <code>Producto</code>.<pre class="hljs"><code><div><span class="hljs-variable">$stmt</span> = <span class="hljs-variable language_">$this</span>-&gt;conexion-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&#x27;
+    SELECT id, nombre, descripcion, precio, stock, categoria_id 
+    FROM productos WHERE id = ? LIMIT 1;
+&#x27;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bind_param</span>(<span class="hljs-string">&#x27;i&#x27;</span>, <span class="hljs-variable">$id</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+<span class="hljs-keyword">return</span> <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">get_result</span>()-&gt;<span class="hljs-title function_ invoke__">fetch_object</span>(<span class="hljs-string">&#x27;Producto&#x27;</span>);
+</div></code></pre>
+</li>
+<li><code>updateProducto(Producto $producto, int $id): bool</code>: Actualiza el registro mediante sentencia preparada.<pre class="hljs"><code><div><span class="hljs-variable">$stmt</span> = <span class="hljs-variable language_">$this</span>-&gt;conexion-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&#x27;
+    UPDATE productos SET
+        nombre = ?, descripcion = ?, precio = ?, stock = ?, categoria_id = ?
+    WHERE id = ?
+&#x27;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bind_param</span>(
+    <span class="hljs-string">&#x27;ssdiii&#x27;</span>,
+    <span class="hljs-variable">$producto</span>-&gt;nombre,
+    <span class="hljs-variable">$producto</span>-&gt;descripcion,
+    <span class="hljs-variable">$producto</span>-&gt;precio,
+    <span class="hljs-variable">$producto</span>-&gt;stock,
+    <span class="hljs-variable">$producto</span>-&gt;categoria_id,
+    <span class="hljs-variable">$id</span>
+);
+<span class="hljs-keyword">return</span> <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+</div></code></pre>
+</li>
+</ul>
+</li>
+<li><strong>Controladores</strong>:
+<ol>
+<li><strong><code>edit.php</code></strong>: Recibe el parámetro <code>id</code> por <code>GET</code>, recupera el producto con <code>readProducto($id)</code> y las categorías con <code>obtenerCategorias()</code>, y carga <code>views/edit.view.php</code>.</li>
+<li><strong><code>update.php</code></strong>: Recibe <code>id</code> por <code>GET</code> y los campos modificados por <code>POST</code>, instancia <code>Producto</code>, llama a <code>updateProducto($producto, $id)</code> y muestra <code>views/index.view.php</code> con la notificación.</li>
+</ol>
+</li>
+<li><strong>Vista (<code>views/edit.view.php</code>)</strong>:
+Formulario precargado con las propiedades de <code>$producto</code> que envía los datos a <code>update.php?id=&lt;?= $id ?&gt;</code>.</li>
+</ul>
+<hr>
+<h2 id="3-funcionalidades-pendientes-a-realizar-por-el-alumnado">3. Funcionalidades Pendientes (A realizar por el alumnado)</h2>
+<p>Para todas las funcionalidades siguientes se debe mantener la estructura <strong><code>try-catch-finally</code></strong> de los controladores existentes, desviando cualquier excepción a <code>views/error.view.php</code>.</p>
+<h3 id="31-mostrar-producto-showphp">3.1. Mostrar Producto (<code>show.php</code>)</h3>
+<p>Muestra todos los detalles de un producto en modo <strong>solo lectura</strong> al pulsar el icono del ojo (<i class="bi bi-eye"></i>) en la tabla principal.</p>
+<h4 id="tareas-a-realizar">Tareas a realizar:</h4>
+<ol>
+<li><strong>Modelo (<code>models/ProductoModel.php</code>)</strong>:
+<ul>
+<li>Reutilizar el método <code>readProducto(int $id)</code> junto con <code>obtenerCategorias()</code> (o crear un método específico que incluya el nombre de la categoría mediante <code>INNER JOIN</code>).</li>
+</ul>
+</li>
+<li><strong>Controlador (<code>show.php</code>)</strong>:
+<ul>
+<li>Recoger el <code>id</code> enviado por <code>GET</code> (<code>show.php?id=...</code>).</li>
+<li>Obtener los datos del producto (y las categorías si se reutiliza el formulario bloqueado).</li>
+<li>Cargar la vista <code>views/show.view.php</code>.</li>
+</ul>
+</li>
+<li><strong>Vista (<code>views/show.view.php</code>)</strong>:
+<ul>
+<li>Mostrar los campos del producto (<code>id</code>, <code>nombre</code>, <code>descripcion</code>, <code>categoria</code>, <code>stock</code>, <code>precio</code>) con controles <code>disabled</code> o <code>readonly</code>.</li>
+<li>Incluir únicamente un botón <strong>Volver</strong> que enlace a <code>index.php</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="32-eliminar-producto-deletephp">3.2. Eliminar Producto (<code>delete.php</code>)</h3>
+<p>Elimina un producto de la base de datos a partir de su <code>id</code> al pulsar el icono de la papelera (<i class="bi bi-trash"></i>).</p>
+<h4 id="tareas-a-realizar-1">Tareas a realizar:</h4>
+<ol>
+<li><strong>Modelo (<code>models/ProductoModel.php</code>)</strong>:
+<ul>
+<li>Crear el método <code>deleteProducto(int $id): bool</code> usando sentencia preparada:<pre class="hljs"><code><div>DELETE FROM productos WHERE id = ? LIMIT <span class="hljs-number">1</span>
+</div></code></pre>
+</li>
+<li>Nota: Si el producto está referenciado en <code>linea_pedido</code> (<code>ON DELETE RESTRICT</code>), MySQL lanzará una <code>mysqli_sql_exception</code> que el modelo debe capturar y relanzar como <code>Exception</code>.</li>
+</ul>
+</li>
+<li><strong>Controlador (<code>delete.php</code>)</strong>:
+<ul>
+<li>Recoger el <code>id</code> por <code>GET</code> (<code>delete.php?id=...</code>).</li>
+<li>Llamar a <code>$productoModel-&gt;deleteProducto($id)</code> y definir <code>$notify = 'Producto eliminado correctamente'</code> (o <code>$error</code>).</li>
+<li>Volver a cargar <code>$productos = $productoModel-&gt;obtenerProductos()</code> y mostrar <code>views/index.view.php</code>.</li>
+</ul>
+</li>
+<li><strong>Vista (<code>views/index.view.php</code>)</strong>:
+<ul>
+<li>Añadir confirmación en el enlace de borrado para evitar eliminaciones accidentales:<pre class="hljs"><code><div>onclick=&quot;return confirm(&#x27;¿Confirmar eliminación del producto?&#x27;)&quot;
+</div></code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="33-ordenar-productos-orderphp">3.3. Ordenar Productos (<code>order.php</code>)</h3>
+<p>Permite ordenar la tabla de productos de forma ascendente por cualquiera de las columnas mostradas.</p>
+<h4 id="tareas-a-realizar-2">Tareas a realizar:</h4>
+<ol>
+<li><strong>Vista parcial (<code>views/partials/menu.partial.php</code>)</strong>:
+<ul>
+<li>Añadir un desplegable <strong>Ordenar</strong> con enlaces a <code>order.php?criterio=X</code>, donde <code>X</code> es el número de columna (<code>1</code>: id, <code>2</code>: nombre, <code>3</code>: descripcion, <code>4</code>: categoria, <code>5</code>: stock, <code>6</code>: precio).</li>
+</ul>
+</li>
+<li><strong>Modelo (<code>models/ProductoModel.php</code>)</strong>:
+<ul>
+<li>Crear el método <code>orderProductos(int $criterio): mysqli_result</code>.</li>
+<li>Utilizar una sentencia preparada o interpolar de forma segura el número de columna en <code>ORDER BY</code>:<pre class="hljs"><code><div><span class="hljs-variable">$sql</span> = <span class="hljs-string">&#x27;
+    SELECT
+        productos.id,
+        productos.nombre,
+        productos.descripcion,
+        categorias.nombre AS categoria,
+        productos.stock,
+        productos.precio
+    FROM productos
+    INNER JOIN categorias
+        ON productos.categoria_id = categorias.id
+    ORDER BY ? ASC
+&#x27;</span>;
+</div></code></pre>
+<em>(O bien validar que <code>$criterio</code> esté entre 1 y 6 y aplicar <code>ORDER BY $criterio ASC</code>).</em></li>
+</ul>
+</li>
+<li><strong>Controlador (<code>order.php</code>)</strong>:
+<ul>
+<li>Recoger <code>criterio</code> por <code>GET</code> (<code>(int) $_GET['criterio']</code>).</li>
+<li>Ejecutar <code>$productos = $productoModel-&gt;orderProductos($criterio)</code>.</li>
+<li>Definir un mensaje <code>$notify</code> indicando el criterio aplicado y cargar <code>views/index.view.php</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="34-buscar-o-filtrar-productos-filterphp">3.4. Buscar o Filtrar Productos (<code>filter.php</code>)</h3>
+<p>Permite filtrar los productos que contengan una expresión de búsqueda en cualquiera de sus campos.</p>
+<h4 id="tareas-a-realizar-3">Tareas a realizar:</h4>
+<ol>
+<li><strong>Vista parcial (<code>views/partials/menu.partial.php</code>)</strong>:
+<ul>
+<li>Añadir en la barra de navegación un formulario <code>GET</code> con acción <code>filter.php</code>, un <code>&lt;input type=&quot;search&quot; name=&quot;expresion&quot;&gt;</code> y un botón <strong>Buscar</strong>.</li>
+</ul>
+</li>
+<li><strong>Modelo (<code>models/ProductoModel.php</code>)</strong>:
+<ul>
+<li>Crear el método <code>filterProductos(string $expresion): mysqli_result</code> utilizando una consulta preparada con el operador <code>LIKE</code> o <code>CONCAT_WS</code>:<pre class="hljs"><code><div><span class="hljs-variable">$sql</span> = <span class="hljs-string">&quot;
+    SELECT
+        productos.id,
+        productos.nombre,
+        productos.descripcion,
+        categorias.nombre AS categoria,
+        productos.stock,
+        productos.precio
+    FROM productos
+    INNER JOIN categorias
+        ON productos.categoria_id = categorias.id
+    WHERE CONCAT_WS(&#x27; &#x27;,
+        productos.id,
+        productos.nombre,
+        productos.descripcion,
+        categorias.nombre,
+        productos.stock,
+        productos.precio
+    ) LIKE ?
+    ORDER BY productos.id ASC
+&quot;</span>;
+</div></code></pre>
+</li>
+<li>Vincular el parámetro con comodines: <code>$expresion = '%' . $expresion . '%'</code>.</li>
+</ul>
+</li>
+<li><strong>Controlador (<code>filter.php</code>)</strong>:
+<ul>
+<li>Recoger <code>expresion</code> por <code>GET</code>.</li>
+<li>Llamar a <code>$productos = $productoModel-&gt;filterProductos($expresion)</code>.</li>
+<li>Definir <code>$notify</code> indicando la expresión filtrada y cargar <code>views/index.view.php</code>.</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>
