@@ -13,20 +13,15 @@ require_once 'class/Conexion.php';
 require_once 'class/Producto.php';
 require_once 'models/ProductoModel.php';
 
-// Obtengo los detalles del producto desde el formulario
-
-// Recoger datos del formulario
+// Recoger datos del formulario y convertir tipos
 $nombre = $_POST['nombre'] ?? null;
 $descripcion = $_POST['descripcion'] ?? null;
-$precio = $_POST['precio'] ?? null;
-$stock = $_POST['stock'] ?? null;
-$categoria_id = $_POST['categoria_id'] ?? null;
-
-
-// Sin validación
+$precio = isset($_POST['precio']) && $_POST['precio'] !== '' ? (float) $_POST['precio'] : null;
+$stock = isset($_POST['stock']) && $_POST['stock'] !== '' ? (int) $_POST['stock'] : null;
+$categoria_id = isset($_POST['categoria_id']) && $_POST['categoria_id'] !== '' ? (int) $_POST['categoria_id'] : null;
 
 // Creo un objeto de la clase producto a partir de los detalles del formulario
-$producto = new Producto (
+$producto = new Producto(
     null,
     $nombre,
     $descripcion,
@@ -39,19 +34,17 @@ $producto = new Producto (
 $db = new Conexion();
 
 // Cargar el modelo
-
-// Crear un objeto de la clase Producto
-// Se le pasa la conexión.
 $productoModel = new ProductoModel($db->getConexion());
 
 // Uso el método createProducto para añadir nuevo producto
-// Devuelve el id del nuevo producto
-if ($productoModel->createProducto($producto)){
+if ($productoModel->createProducto($producto)) {
     $notify = 'Producto añadido correctamente';
 } else {
     $error = 'Error al añadir el nuevo producto';
-};
+}
 
+// Obtener el listado actualizado para la vista
+$productos = $productoModel->obtenerProductos();
 
 // Carga de la vista 
 require_once __DIR__ . '/views/index.view.php';

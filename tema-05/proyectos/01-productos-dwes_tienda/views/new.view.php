@@ -24,32 +24,23 @@
                     <!-- descripción -->
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción:</label>
-                        <input type="date" class="form-control" id="descripcion" name="nombre" required>
+                        <input type="text" class="form-control" id="descripcion" name="descripcion" required>
                     </div>
                     <!-- Categoria -->
-                    <!-- Genera dinámicamente el select de categorías a partir del array $categorias -->
                     <div class="mb-3">
-                        <label for="categoria" class="form-label">Categoría:</label>
-                        <button class="form-control combobox-toggle" type="button"
-                            data-bs-toggle="combobox"
-                            data-bs-name="categoria"
-                            data-bs-placeholder="Seleccione Categoría …">
-                            <span class="combobox-value">Seleccione Categoría ...</span>
-                            <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor" />
-                            </svg>
-                        </button>
-                        <div class="menu">
+                        <label for="categoria_id" class="form-label">Categoría:</label>
+                        <select class="form-select" id="categoria_id" name="categoria_id" required>
+                            <option value="" selected disabled>Seleccione Categoría ...</option>
                             <?php foreach ($categorias as $categoria) : ?>
-                                <button class="menu-item" type="button" data-bs-value="<?= $categoria['id'] ?>"><?= $categoria['categoria'] ?></button>
+                                <option value="<?= $categoria['id'] ?>"><?= $categoria['categoria'] ?></option>
                             <?php endforeach; ?>
-                        </div>
+                        </select>
                     </div>
                     <!-- stock -->
                     <div class="mb-3">
                         <label for="stock" class="form-label">Stock:</label>
                         <input type="number" min="0" step="1" class="form-control" id="stock" name="stock" required>
-                    </div>     
+                    </div>
                     <!-- precio -->
                     <div class="mb-3">
                         <label for="precio" class="form-label">Precio:</label>
