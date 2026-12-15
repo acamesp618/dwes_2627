@@ -1,4 +1,4 @@
--- Active: 1778599955546@@localhost@3306@dwes_tienda_pdo
+-- Active: 1789981282012@@127.0.0.1@3306@dwes_tienda_pdo
 
 /*
     Permite la creación de un usuario con privilegios restringidos:
