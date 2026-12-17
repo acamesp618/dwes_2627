@@ -1,0 +1,12 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Código de la aplicación: nunca accesible directamente desde el navegador
+RewriteRule ^(config|libs|controllers|models|views|template|bd|doc)(/|$) - [F,L]
+
+# Front controller: todo lo que no sea un fichero/directorio real va a index.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-l
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
